@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlmodel import Session
 
 from app.core.database import get_session
@@ -14,8 +14,14 @@ def get_service(session: Session = Depends(get_session)):
 
 
 @router.get("/", response_model=list[ProductoRead])
-def get_all(service: ProductoService = Depends(get_service)):
-    return service.get_all()
+def get_all(
+    min_precio: float = Query(0, ge=0, description="Precio mínimo"),
+    max_precio: float = Query(100000, ge=0, description="Precio máximo"),
+    limit: int = Query(10, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+    service: ProductoService = Depends(get_service)
+):
+    return service.get_filtered(min_precio, max_precio, limit, offset)
 
 
 @router.get("/{producto_id}", response_model=ProductoRead)

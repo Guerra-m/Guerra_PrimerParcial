@@ -47,3 +47,15 @@ class ProductoService:
     def delete(self, db_producto: Producto):
         self.session.delete(db_producto)
         self.session.commit()
+    
+    def get_filtered(self, min_precio, max_precio, limit, offset):
+        statement = (
+            select(Producto)
+            .where(
+                Producto.precio_base >= min_precio,
+                Producto.precio_base <= max_precio
+            )
+            .offset(offset)
+            .limit(limit)
+        )
+        return self.session.exec(statement).all()
