@@ -9,7 +9,3 @@ router = APIRouter(prefix="/productos", tags=["Productos"])
 @router.get("/")
 def get_all(session: Session = Depends(get_session)):
     return session.exec(select(Producto)).all()
-
-@router.get("/{producto_id}")
-def get_by_id(producto_id: int, session: Session = Depends(get_session)):
-    return session.get(Producto, producto_id)

@@ -9,9 +9,9 @@ class Categoria(SQLModel, table=True):
 
     id: Optional[int] = Field(default=None, primary_key=True)
 
-    parent_id: Optional[int] = Field(default=None)  # 🔴 sin FK por ahora
+    parent_id: Optional[int] = Field(default=None)
 
-    nombre: str = Field(max_length=100, unique=True, nullable=False)
+    nombre: str = Field(max_length=100, nullable=False, unique=True)
     descripcion: Optional[str] = None
     imagen_url: Optional[str] = None
 
