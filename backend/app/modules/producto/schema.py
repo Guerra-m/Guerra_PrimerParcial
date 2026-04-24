@@ -1,36 +1,34 @@
 from datetime import datetime
-from decimal import Decimal
-
-from pydantic import Field
+from typing import Optional
 from sqlmodel import SQLModel
 
 
 class ProductoCreate(SQLModel):
     nombre: str
-    descripcion: str | None = None
-    precio_base: Decimal
-    imagenes_url: list[str] = Field(default_factory=list)
+    descripcion: Optional[str] = None
+    precio_base: float
+    imagenes_url: list[str] = []
     stock_cantidad: int = 0
     disponible: bool = True
 
 
 class ProductoUpdate(SQLModel):
-    nombre: str | None = None
-    descripcion: str | None = None
-    precio_base: Decimal | None = None
-    imagenes_url: list[str] | None = None
-    stock_cantidad: int | None = None
-    disponible: bool | None = None
+    nombre: Optional[str] = None
+    descripcion: Optional[str] = None
+    precio_base: Optional[float] = None
+    imagenes_url: Optional[list[str]] = None
+    stock_cantidad: Optional[int] = None
+    disponible: Optional[bool] = None
 
 
 class ProductoRead(SQLModel):
     id: int
     nombre: str
-    descripcion: str | None
-    precio_base: Decimal
+    descripcion: Optional[str]
+    precio_base: float
     imagenes_url: list[str]
     stock_cantidad: int
     disponible: bool
-    created_at: datetime | None
-    updated_at: datetime | None
-    deleted_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+    deleted_at: Optional[datetime]

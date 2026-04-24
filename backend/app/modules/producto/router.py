@@ -1,11 +1,55 @@
-from fastapi import APIRouter, Depends
-from sqlmodel import Session, select
+from fastapi import APIRouter, Depends, HTTPException
+from sqlmodel import Session
 
 from app.core.database import get_session
+from app.modules.producto.service import ProductoService
 from app.modules.producto.model import Producto
+from app.modules.producto.schema import ProductoCreate, ProductoUpdate, ProductoRead
 
 router = APIRouter(prefix="/productos", tags=["Productos"])
 
-@router.get("/")
-def get_all(session: Session = Depends(get_session)):
-    return session.exec(select(Producto)).all()
+
+def get_service(session: Session = Depends(get_session)):
+    return ProductoService(session)
+
+
+@router.get("/", response_model=list[ProductoRead])
+def get_all(service: ProductoService = Depends(get_service)):
+    return service.get_all()
+
+
+@router.get("/{producto_id}", response_model=ProductoRead)
+def get_by_id(producto_id: int, service: ProductoService = Depends(get_service)):
+    producto = service.get_by_id(producto_id)
+
+    if not producto:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+
+    return producto
+
+
+@router.post("/", response_model=ProductoRead)
+def create(data: ProductoCreate, service: ProductoService = Depends(get_service)):
+    producto = Producto(**data.model_dump())
+    return service.create(producto)
+
+
+@router.put("/{producto_id}", response_model=ProductoRead)
+def update(producto_id: int, data: ProductoUpdate, service: ProductoService = Depends(get_service)):
+    producto = service.get_by_id(producto_id)
+
+    if not producto:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+
+    return service.update(producto, data.model_dump(exclude_unset=True))
+
+
+@router.delete("/{producto_id}")
+def delete(producto_id: int, service: ProductoService = Depends(get_service)):
+    producto = service.get_by_id(producto_id)
+
+    if not producto:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+
+    service.delete(producto)
+    return {"ok": True}
