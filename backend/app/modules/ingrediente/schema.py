@@ -3,10 +3,14 @@ from typing import Optional
 from sqlmodel import SQLModel
 
 
-class IngredienteCreate(SQLModel):
+class IngredienteBase(SQLModel):
     nombre: str
     descripcion: Optional[str] = None
     es_alergeno: bool = False
+
+
+class IngredienteCreate(IngredienteBase):
+    pass
 
 
 class IngredienteUpdate(SQLModel):
@@ -15,13 +19,11 @@ class IngredienteUpdate(SQLModel):
     es_alergeno: Optional[bool] = None
 
 
-class IngredienteRead(SQLModel):
+class IngredienteRead(IngredienteBase):
     id: int
-    nombre: str
-    descripcion: Optional[str]
-    es_alergeno: bool
     created_at: datetime
     updated_at: datetime
+
 
 class IngredienteReadSimple(SQLModel):
     id: int

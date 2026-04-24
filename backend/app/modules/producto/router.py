@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Path
 from sqlmodel import Session
 
 from app.core.database import get_session
@@ -25,7 +25,10 @@ def get_all(
 
 
 @router.get("/{producto_id}", response_model=ProductoRead)
-def get_by_id(producto_id: int, service: ProductoService = Depends(get_service)):
+def get_by_id(
+    producto_id: int = Path(..., gt=0),
+    service: ProductoService = Depends(get_service)
+):
     producto = service.get_by_id(producto_id)
 
     if not producto:
@@ -34,14 +37,18 @@ def get_by_id(producto_id: int, service: ProductoService = Depends(get_service))
     return producto
 
 
-@router.post("/", response_model=ProductoRead)
+@router.post("/", response_model=ProductoRead, status_code=201)
 def create(data: ProductoCreate, service: ProductoService = Depends(get_service)):
     producto = Producto(**data.model_dump())
     return service.create(producto)
 
 
 @router.put("/{producto_id}", response_model=ProductoRead)
-def update(producto_id: int, data: ProductoUpdate, service: ProductoService = Depends(get_service)):
+def update(
+    data: ProductoUpdate,
+    producto_id: int = Path(..., gt=0),
+    service: ProductoService = Depends(get_service)
+):
     producto = service.get_by_id(producto_id)
 
     if not producto:
@@ -50,12 +57,15 @@ def update(producto_id: int, data: ProductoUpdate, service: ProductoService = De
     return service.update(producto, data.model_dump(exclude_unset=True))
 
 
-@router.delete("/{producto_id}")
-def delete(producto_id: int, service: ProductoService = Depends(get_service)):
+@router.delete("/{producto_id}", status_code=204)
+def delete(
+    producto_id: int = Path(..., gt=0),
+    service: ProductoService = Depends(get_service)
+):
     producto = service.get_by_id(producto_id)
 
     if not producto:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
 
     service.delete(producto)
-    return {"ok": True}
+    return
