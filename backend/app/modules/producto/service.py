@@ -12,7 +12,8 @@ class ProductoService:
         statement = (
             select(Producto)
             .options(
-                selectinload(Producto.categorias)
+                selectinload(Producto.categorias),
+                selectinload(Producto.ingredientes)
             )
         )
         return self.session.exec(statement).all()
@@ -22,7 +23,8 @@ class ProductoService:
             select(Producto)
             .where(Producto.id == producto_id)
             .options(
-                selectinload(Producto.categorias)
+                selectinload(Producto.categorias),
+                selectinload(Producto.ingredientes)
             )
         )
         return self.session.exec(statement).first()

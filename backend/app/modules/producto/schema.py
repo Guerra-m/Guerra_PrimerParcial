@@ -3,6 +3,7 @@ from typing import Optional, List
 from sqlmodel import Field, SQLModel
 
 from app.modules.categoria.schema import CategoriaReadSimple
+from app.modules.ingrediente.schema import IngredienteReadSimple
 
 class ProductoBase(SQLModel):
     nombre: str
@@ -29,7 +30,8 @@ class ProductoRead(ProductoBase):
     id: int
 
     categorias: List[CategoriaReadSimple] = Field(default_factory=list)
-
+    ingredientes: List[IngredienteReadSimple] = Field(default_factory=list)
+    
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     deleted_at: Optional[datetime] = None

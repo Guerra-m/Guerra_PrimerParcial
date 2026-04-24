@@ -22,3 +22,7 @@ class IngredienteRead(SQLModel):
     es_alergeno: bool
     created_at: datetime
     updated_at: datetime
+
+class IngredienteReadSimple(SQLModel):
+    id: int
+    nombre: str
