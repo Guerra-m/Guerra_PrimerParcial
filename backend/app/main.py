@@ -4,9 +4,10 @@ from fastapi import FastAPI
 from sqlmodel import SQLModel, Session, select
 from fastapi import Depends
 from app.core.database import engine, get_session
+
 from app.modules.categoria.router import router as categoria_router
 from sqlalchemy.orm import selectinload
-# from app.modules.ingrediente.router import router as ingrediente_router
+from app.modules.ingrediente.router import router as ingrediente_router
 from app.modules.producto.router import router as producto_router
 from app.modules.producto_categoria.router import router as producto_categoria_router
 from app.modules.producto_ingrediente.router import router as producto_ingrediente_router
@@ -30,8 +31,8 @@ app = FastAPI(
 )
 
 app.include_router(categoria_router)
+app.include_router(ingrediente_router)
 app.include_router(producto_router)
-# app.include_router(ingrediente_router)
 app.include_router(producto_categoria_router)
 app.include_router(producto_ingrediente_router)
 
