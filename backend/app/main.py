@@ -49,3 +49,36 @@ def test_db():
         session.commit()
         return {"msg": "Conexión e inserción OK"}
 
+@app.get("/test-seed")
+def seed(session: Session = Depends(get_session)):
+
+    # Categorías
+    comida = Categoria(nombre="Comida", descripcion="Platos")
+    bebidas = Categoria(nombre="Bebidas", descripcion="Drinks")
+    postres = Categoria(nombre="Postres")
+
+    session.add(comida)
+    session.add(bebidas)
+    session.add(postres)
+
+    # Ingredientes
+    carne = Ingrediente(nombre="Carne")
+    azucar = Ingrediente(nombre="Azúcar")
+    harina = Ingrediente(nombre="Harina")
+
+    session.add(carne)
+    session.add(azucar)
+    session.add(harina)
+
+    # Productos
+    hamburguesa = Producto(nombre="Hamburguesa", precio_base=10)
+    coca = Producto(nombre="Coca Cola", precio_base=3)
+    torta = Producto(nombre="Torta", precio_base=8)
+
+    session.add(hamburguesa)
+    session.add(coca)
+    session.add(torta)
+
+    session.commit()
+
+    return {"msg": "Seed cargado correctamente"}
