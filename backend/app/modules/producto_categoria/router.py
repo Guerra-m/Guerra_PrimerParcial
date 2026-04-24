@@ -3,13 +3,19 @@ from sqlmodel import Session
 
 from app.core.database import get_session
 from app.modules.producto_categoria import service
+from app.modules.producto_categoria.schema import ProductoCategoriaCreate
 
 router = APIRouter(prefix="/producto-categoria", tags=["ProductoCategoria"])
 
 
 @router.post("/")
-def create(producto_id: int, categoria_id: int, es_principal: bool = False, session: Session = Depends(get_session)):
-    return service.create_relation(session, producto_id, categoria_id, es_principal)
+def create(data: ProductoCategoriaCreate, session: Session = Depends(get_session)):
+    return service.create_relation(
+        session,
+        data.producto_id,
+        data.categoria_id,
+        data.es_principal
+    )
 
 
 @router.delete("/")

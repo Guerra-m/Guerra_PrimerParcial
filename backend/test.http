@@ -1,34 +1,19 @@
-### Healthcheck
-###¿que es healtcheck?
-GET http://127.0.0.1:8000/
+### Crear relación entre producto y categoría
 
-### Test DB insert
-GET http://127.0.0.1:8000/test-seed
-
-
-###==========================
-
-### Crear categoria
-POST http://127.0.0.1:8000/categorias
+POST http://localhost:8000/producto-categoria/
 Content-Type: application/json
 
 {
-  "nombre": "Bebidas",
-  "descripcion": "Todas las bebidas"
+  "producto_id": 1,
+  "categoria_id": 1,
+  "es_principal": true
 }
-### Listar categorias
-GET http://127.0.0.1:8000/categorias
-### Traer productos
-GET http://127.0.0.1:8000/productos
 
-### Test relaciones
-GET http://127.0.0.1:8000/test-relacion
+###Ver productos de una categoría
+GET http://localhost:8000/producto-categoria/categoria/1
 
-###=====
-POST http://localhost:8000/producto-categoria/?producto_id=1&categoria_id=1&es_principal=true
-
-###
+###Ver categorías de un producto
 GET http://localhost:8000/producto-categoria/producto/1
 
-###
+###Eliminar relación
 DELETE http://localhost:8000/producto-categoria/?producto_id=1&categoria_id=1
