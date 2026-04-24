@@ -1,7 +1,9 @@
+from typing import List, Optional
 from datetime import datetime
-from typing import Optional
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
+
+from app.modules.producto_categoria.model import ProductoCategoria
 
 
 class Categoria(SQLModel, table=True):
@@ -9,12 +11,15 @@ class Categoria(SQLModel, table=True):
 
     id: Optional[int] = Field(default=None, primary_key=True)
 
-    parent_id: Optional[int] = Field(default=None)
-
-    nombre: str = Field(max_length=100, nullable=False, unique=True)
+    nombre: str = Field(max_length=100, unique=True)
     descripcion: Optional[str] = None
     imagen_url: Optional[str] = None
+    parent_id: Optional[int] = None
 
-    created_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
-    updated_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
-    deleted_at: Optional[datetime] = None
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+    productos: List["Producto"] = Relationship(
+        back_populates="categorias",
+        link_model=ProductoCategoria
+    )

@@ -1,26 +1,55 @@
-from fastapi import APIRouter, Depends
-from sqlmodel import Session, select
+from fastapi import APIRouter, Depends, HTTPException
+from sqlmodel import Session
 
 from app.core.database import get_session
+from app.modules.categoria.service import CategoriaService
 from app.modules.categoria.model import Categoria
-from app.modules.categoria.schema import CategoriaCreate
+from app.modules.categoria.schema import CategoriaCreate, CategoriaUpdate, CategoriaRead
+
 router = APIRouter(prefix="/categorias", tags=["Categorias"])
 
 
-@router.get("/")
-def get_all(session: Session = Depends(get_session)):
-    categorias = session.exec(select(Categoria)).all()
-    return categorias
+def get_service(session: Session = Depends(get_session)):
+    return CategoriaService(session)
 
-@router.post("/")
-def create_categoria(
-    data: CategoriaCreate,
-    session: Session = Depends(get_session)
-):
-    categoria = Categoria(**data.model_dump())
 
-    session.add(categoria)
-    session.commit()
-    session.refresh(categoria)
+@router.get("/", response_model=list[CategoriaRead])
+def get_all(service: CategoriaService = Depends(get_service)):
+    return service.get_all()
+
+
+@router.get("/{categoria_id}", response_model=CategoriaRead)
+def get_by_id(categoria_id: int, service: CategoriaService = Depends(get_service)):
+    categoria = service.get_by_id(categoria_id)
+
+    if not categoria:
+        raise HTTPException(status_code=404, detail="Categoria no encontrada")
 
     return categoria
+
+
+@router.post("/", response_model=CategoriaRead)
+def create(data: CategoriaCreate, service: CategoriaService = Depends(get_service)):
+    categoria = Categoria(**data.model_dump())
+    return service.create(categoria)
+
+
+@router.put("/{categoria_id}", response_model=CategoriaRead)
+def update(categoria_id: int, data: CategoriaUpdate, service: CategoriaService = Depends(get_service)):
+    categoria = service.get_by_id(categoria_id)
+
+    if not categoria:
+        raise HTTPException(status_code=404, detail="Categoria no encontrada")
+
+    return service.update(categoria, data.model_dump(exclude_unset=True))
+
+
+@router.delete("/{categoria_id}")
+def delete(categoria_id: int, service: CategoriaService = Depends(get_service)):
+    categoria = service.get_by_id(categoria_id)
+
+    if not categoria:
+        raise HTTPException(status_code=404, detail="Categoria no encontrada")
+
+    service.delete(categoria)
+    return {"ok": True}
