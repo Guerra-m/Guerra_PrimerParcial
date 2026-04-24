@@ -1,5 +1,6 @@
 from sqlmodel import Session, select
 from app.modules.producto.model import Producto
+from sqlalchemy.orm import selectinload
 
 
 class ProductoService:
@@ -8,10 +9,23 @@ class ProductoService:
         self.session = session
 
     def get_all(self):
-        return self.session.exec(select(Producto)).all()
+        statement = (
+            select(Producto)
+            .options(
+                selectinload(Producto.categorias)
+            )
+        )
+        return self.session.exec(statement).all()
 
     def get_by_id(self, producto_id: int):
-        return self.session.get(Producto, producto_id)
+        statement = (
+            select(Producto)
+            .where(Producto.id == producto_id)
+            .options(
+                selectinload(Producto.categorias)
+            )
+        )
+        return self.session.exec(statement).first()
 
     def create(self, producto: Producto):
         self.session.add(producto)

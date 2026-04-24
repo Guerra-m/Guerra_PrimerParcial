@@ -5,7 +5,7 @@ Content-Type: application/json
 
 {
   "producto_id": 1,
-  "categoria_id": 1,
+  "categoria_id": 3,
   "es_principal": true
 }
 
@@ -16,7 +16,7 @@ GET http://localhost:8000/producto-categoria/categoria/1
 GET http://localhost:8000/producto-categoria/producto/1
 
 ###Eliminar relación
-DELETE http://localhost:8000/producto-categoria/?producto_id=1&categoria_id=1
+DELETE http://localhost:8000/producto-categoria/?producto_id=1&categoria_id=3
 
 ###=========================================
 ### Crear relación producto - ingrediente

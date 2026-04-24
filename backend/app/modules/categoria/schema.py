@@ -25,3 +25,7 @@ class CategoriaRead(SQLModel):
     parent_id: Optional[int]
     created_at: datetime
     updated_at: datetime
+
+class CategoriaReadSimple(SQLModel):
+    id: int
+    nombre: str

@@ -1,13 +1,17 @@
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List, TYPE_CHECKING
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from sqlalchemy import Column
 from sqlalchemy.dialects.postgresql import JSON
 
-from typing import List
-from sqlmodel import Relationship
 from app.modules.producto_categoria.model import ProductoCategoria
+from app.modules.producto_ingrediente.model import ProductoIngrediente
+
+if TYPE_CHECKING:
+    from app.modules.categoria.model import Categoria
+    from app.modules.ingrediente.model import Ingrediente
+
 
 class Producto(SQLModel, table=True):
     __tablename__ = "producto"
@@ -26,7 +30,12 @@ class Producto(SQLModel, table=True):
     created_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
     updated_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
     deleted_at: Optional[datetime] = None
+
     categorias: List["Categoria"] = Relationship(
-    back_populates="productos",
-    link_model=ProductoCategoria
-)
+        back_populates="productos",
+        link_model=ProductoCategoria
+    )
+
+    ingredientes: List["Ingrediente"] = Relationship(
+        link_model=ProductoIngrediente
+    )

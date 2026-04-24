@@ -1,16 +1,20 @@
 from datetime import datetime
-from typing import Optional
-from sqlmodel import SQLModel
+from typing import Optional, List
+from sqlmodel import Field, SQLModel
 
+from app.modules.categoria.schema import CategoriaReadSimple
 
-class ProductoCreate(SQLModel):
+class ProductoBase(SQLModel):
     nombre: str
     descripcion: Optional[str] = None
     precio_base: float
-    imagenes_url: list[str] = []
+    imagenes_url: list[str] = Field(default_factory=list)
     stock_cantidad: int = 0
     disponible: bool = True
 
+
+class ProductoCreate(ProductoBase):
+    pass
 
 class ProductoUpdate(SQLModel):
     nombre: Optional[str] = None
@@ -21,14 +25,11 @@ class ProductoUpdate(SQLModel):
     disponible: Optional[bool] = None
 
 
-class ProductoRead(SQLModel):
+class ProductoRead(ProductoBase):
     id: int
-    nombre: str
-    descripcion: Optional[str]
-    precio_base: float
-    imagenes_url: list[str]
-    stock_cantidad: int
-    disponible: bool
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: Optional[datetime]
+
+    categorias: List[CategoriaReadSimple] = Field(default_factory=list)
+
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+    deleted_at: Optional[datetime] = None

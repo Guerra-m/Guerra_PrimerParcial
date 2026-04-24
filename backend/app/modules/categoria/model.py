@@ -1,9 +1,11 @@
-from typing import List, Optional
+from typing import List, Optional, TYPE_CHECKING
 from datetime import datetime
 
 from sqlmodel import SQLModel, Field, Relationship
-
 from app.modules.producto_categoria.model import ProductoCategoria
+
+if TYPE_CHECKING:
+    from app.modules.producto.model import Producto
 
 
 class Categoria(SQLModel, table=True):

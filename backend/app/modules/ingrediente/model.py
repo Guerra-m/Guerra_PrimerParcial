@@ -1,7 +1,11 @@
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List, TYPE_CHECKING
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
+from app.modules.producto_ingrediente.model import ProductoIngrediente
+
+if TYPE_CHECKING:
+    from app.modules.producto.model import Producto
 
 
 class Ingrediente(SQLModel, table=True):
@@ -16,3 +20,7 @@ class Ingrediente(SQLModel, table=True):
 
     created_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
     updated_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
+
+    productos: List["Producto"] = Relationship(
+        link_model=ProductoIngrediente
+    )
