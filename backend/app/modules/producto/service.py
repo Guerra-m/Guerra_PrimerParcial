@@ -51,6 +51,10 @@ class ProductoService:
     def get_filtered(self, min_precio, max_precio, limit, offset):
         statement = (
             select(Producto)
+            .options(
+                selectinload(Producto.categorias),
+                selectinload(Producto.ingredientes)
+            )
             .where(
                 Producto.precio_base >= min_precio,
                 Producto.precio_base <= max_precio
