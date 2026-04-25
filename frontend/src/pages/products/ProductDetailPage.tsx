@@ -26,13 +26,13 @@ export const ProductDetailPage = () => {
       <p className="text-gray-700">{data.descripcion || "Sin descripción"}</p>
 
       {data.imagenes_url.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="flex gap-3 overflow-x-auto pb-2">
           {data.imagenes_url.map((imageUrl, index) => (
             <img
               key={`${imageUrl}-${index}`}
               src={imageUrl}
               alt={`${data.nombre} ${index + 1}`}
-              className="h-32 w-full rounded-lg border object-cover"
+              className="h-56 w-80 flex-none rounded-lg border object-cover"
               referrerPolicy="no-referrer"
             />
           ))}

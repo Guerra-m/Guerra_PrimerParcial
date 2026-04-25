@@ -2,12 +2,10 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlmodel import SQLModel, Session, select
-from fastapi import Depends
+from sqlmodel import SQLModel
 from app.core.database import engine, get_session
 
 from app.modules.categoria.router import router as categoria_router
-from sqlalchemy.orm import selectinload
 from app.modules.ingrediente.router import router as ingrediente_router
 from app.modules.producto.router import router as producto_router
 from app.modules.producto_categoria.router import router as producto_categoria_router
@@ -52,46 +50,3 @@ app.include_router(producto_ingrediente_router)
 @app.get("/")
 def healthcheck():
     return {"message": "Backend del parcial operativo"}
-
-##Testeo si funciona la app
-@app.get("/test-db")
-def test_db():
-    with Session(engine) as session:
-        categoria = Categoria(nombre="Prueba")
-        session.add(categoria)
-        session.commit()
-        return {"msg": "Conexión e inserción OK"}
-
-@app.get("/test-seed")
-def seed(session: Session = Depends(get_session)):
-
-    # Categorías
-    comida = Categoria(nombre="Comida", descripcion="Platos")
-    bebidas = Categoria(nombre="Bebidas", descripcion="Drinks")
-    postres = Categoria(nombre="Postres")
-
-    session.add(comida)
-    session.add(bebidas)
-    session.add(postres)
-
-    # Ingredientes
-    carne = Ingrediente(nombre="Carne")
-    azucar = Ingrediente(nombre="Azúcar")
-    harina = Ingrediente(nombre="Harina")
-
-    session.add(carne)
-    session.add(azucar)
-    session.add(harina)
-
-    # Productos
-    hamburguesa = Producto(nombre="Hamburguesa", precio_base=10)
-    coca = Producto(nombre="Coca Cola", precio_base=3)
-    torta = Producto(nombre="Torta", precio_base=8)
-
-    session.add(hamburguesa)
-    session.add(coca)
-    session.add(torta)
-
-    session.commit()
-
-    return {"msg": "Seed cargado correctamente"}

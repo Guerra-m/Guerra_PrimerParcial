@@ -3,7 +3,7 @@ POST http://localhost:8000/productos/
 Content-Type: application/json
 
 {
-  "nombre": "Super pancho",
+  "nombre": "PIzza",
   "descripcion": "Clásica",
   "precio_base": 1200,
   "imagenes_url": [],
@@ -20,11 +20,11 @@ GET http://localhost:8000/productos/1
 GET http://localhost:8000/productos?min_precio=1000&max_precio=2400
 
 ### Editar producto
-PUT http://localhost:8000/productos/2
+PUT http://localhost:8000/productos/1
 Content-Type: application/json
 
 {
-  "nombre": "Super pancho",
+  "nombre": "pizza",
   "descripcion": "pancho prime",
   "precio_base": 1500,
   "imagenes_url": [],
@@ -33,4 +33,4 @@ Content-Type: application/json
 }
 
 ### Eliminar producto
-DELETE http://localhost:8000/productos/3
+DELETE http://localhost:8000/productos/1

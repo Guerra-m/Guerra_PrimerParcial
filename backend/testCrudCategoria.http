@@ -26,4 +26,4 @@ Content-Type: application/json
   "parent_id": null
 }
 ### Eliminar categoria
-DELETE http://localhost:8000/categorias/2
+DELETE http://localhost:8000/categorias/1
