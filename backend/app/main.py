@@ -17,6 +17,7 @@ from app.modules.producto.model import Producto
 from app.modules.producto_categoria.model import ProductoCategoria  
 from app.modules.producto_ingrediente.model import ProductoIngrediente  
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     SQLModel.metadata.create_all(engine)
@@ -38,6 +39,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    
 )
 
 app.include_router(categoria_router)
@@ -50,3 +52,5 @@ app.include_router(producto_ingrediente_router)
 @app.get("/")
 def healthcheck():
     return {"message": "Backend del parcial operativo"}
+
+print("APP INICIADA CON CORS")
