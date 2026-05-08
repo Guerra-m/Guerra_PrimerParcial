@@ -2,6 +2,8 @@ import { CategoriesTable } from "../../components/categories/CategoriesTable";
 
 import { CategoryFormModal } from "../../components/modals/CategoryFormModal";
 
+import { Button } from "../../components/ui/Button";
+
 import { useCategories } from "../../hooks/useCategories";
 
 import { useCategoryForm } from "../../hooks/useCategoryForm";
@@ -40,17 +42,18 @@ export const CategoriesPage = () => {
     <section className="space-y-4">
 
       <div className="flex items-center justify-between">
+
         <h1 className="text-2xl font-bold">
           Categorías
         </h1>
 
-        <button
+        <Button
           type="button"
           onClick={startCreate}
-          className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
         >
           Nueva categoría
-        </button>
+        </Button>
+
       </div>
 
       {formError && (

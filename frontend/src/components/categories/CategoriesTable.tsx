@@ -1,3 +1,5 @@
+import { Button } from "../ui/Button";
+
 import type { CategoriaRead } from "../../types/CategoriaRead";
 
 type Props = {
@@ -12,8 +14,9 @@ export const CategoriesTable = ({
   onDelete,
 }: Props) => {
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto rounded-lg border bg-white">
       <table className="min-w-full text-sm">
+
         <thead className="bg-blue-400 text-left">
           <tr>
             <th className="p-3">Nombre</th>
@@ -25,7 +28,11 @@ export const CategoriesTable = ({
 
         <tbody>
           {categories.map((category) => (
-            <tr key={category.id} className="border-t">
+            <tr
+              key={category.id}
+              className="border-t hover:bg-blue-50"
+            >
+
               <td className="p-3 font-medium">
                 {category.nombre}
               </td>
@@ -40,26 +47,32 @@ export const CategoriesTable = ({
 
               <td className="p-3">
                 <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onEdit(category)}
-                    className="rounded-md border px-2 py-1 hover:bg-gray-100"
+
+                  <Button
+                    variant="secondary"
+                    onClick={() =>
+                      onEdit(category)
+                    }
                   >
                     Editar
-                  </button>
+                  </Button>
 
-                  <button
-                    type="button"
-                    onClick={() => onDelete(category.id)}
-                    className="rounded-md border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
+                  <Button
+                    variant="danger"
+                    onClick={() =>
+                      onDelete(category.id)
+                    }
                   >
                     Eliminar
-                  </button>
+                  </Button>
+
                 </div>
               </td>
+
             </tr>
           ))}
         </tbody>
+
       </table>
     </div>
   );

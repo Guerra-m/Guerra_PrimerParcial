@@ -1,3 +1,5 @@
+import { Button } from "../ui/Button";
+
 import type { IngredienteRead } from "../../types/IngredienteRead";
 
 type Props = {
@@ -12,7 +14,7 @@ export const IngredientsTable = ({
   onDelete,
 }: Props) => {
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto rounded-lg border bg-white">
       <table className="min-w-full text-sm">
 
         <thead className="bg-blue-400 text-left">
@@ -28,7 +30,7 @@ export const IngredientsTable = ({
           {ingredients.map((ingredient) => (
             <tr
               key={ingredient.id}
-              className="border-t"
+              className="border-t hover:bg-blue-50"
             >
 
               <td className="p-3 font-medium">
@@ -48,23 +50,23 @@ export const IngredientsTable = ({
               <td className="p-3">
                 <div className="flex gap-2">
 
-                  <button
-                    type="button"
-                    onClick={() => onEdit(ingredient)}
-                    className="rounded-md border px-2 py-1 hover:bg-gray-100"
+                  <Button
+                    variant="secondary"
+                    onClick={() =>
+                      onEdit(ingredient)
+                    }
                   >
                     Editar
-                  </button>
+                  </Button>
 
-                  <button
-                    type="button"
+                  <Button
+                    variant="danger"
                     onClick={() =>
                       onDelete(ingredient.id)
                     }
-                    className="rounded-md border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
                   >
                     Eliminar
-                  </button>
+                  </Button>
 
                 </div>
               </td>

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import { Button } from "../ui/Button";
+
 import type { ProductoRead } from "../../types/ProductoRead";
 
 type Props = {
@@ -32,7 +34,8 @@ export const ProductsTable = ({
 
         <tbody>
           {products.map((product) => {
-            const coverImage = product.imagenes_url[0];
+            const coverImage =
+              product.imagenes_url[0];
 
             return (
               <tr
@@ -68,7 +71,9 @@ export const ProductsTable = ({
                 </td>
 
                 <td className="p-3">
-                  {product.disponible ? "Sí" : "No"}
+                  {product.disponible
+                    ? "Sí"
+                    : "No"}
                 </td>
 
                 <td className="p-3">
@@ -92,26 +97,28 @@ export const ProductsTable = ({
 
                     <Link
                       to={`/productos/${product.id}`}
-                      className="rounded-md border px-2 py-1 hover:bg-gray-100"
+                      className="rounded-md border px-3 py-2 text-sm hover:bg-gray-100"
                     >
                       Ver
                     </Link>
 
-                    <button
-                      type="button"
-                      onClick={() => onEdit(product)}
-                      className="rounded-md border px-2 py-1 hover:bg-gray-100"
+                    <Button
+                      variant="secondary"
+                      onClick={() =>
+                        onEdit(product)
+                      }
                     >
                       Editar
-                    </button>
+                    </Button>
 
-                    <button
-                      type="button"
-                      onClick={() => onDelete(product.id)}
-                      className="rounded-md border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
+                    <Button
+                      variant="danger"
+                      onClick={() =>
+                        onDelete(product.id)
+                      }
                     >
                       Eliminar
-                    </button>
+                    </Button>
 
                   </div>
                 </td>
