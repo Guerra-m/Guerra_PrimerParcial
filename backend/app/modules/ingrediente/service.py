@@ -1,7 +1,7 @@
 from fastapi import HTTPException
 from app.modules.ingrediente.model import Ingrediente
 from app.modules.ingrediente.schema import IngredienteRead
-
+from datetime import datetime
 class IngredienteService:
 
     def __init__(self, repo, uow):
@@ -71,4 +71,8 @@ class IngredienteService:
             if not ingrediente:
                 raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
 
-            uow.session.delete(ingrediente)
+            # 🔥 SOFT DELETE
+            ingrediente.deleted_at = datetime.utcnow()
+
+            uow.session.add(ingrediente)
+            uow.session.commit()

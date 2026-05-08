@@ -5,7 +5,6 @@ from app.modules.producto.model import Producto
 from app.modules.categoria.model import Categoria
 from app.modules.ingrediente.model import Ingrediente
 from datetime import datetime
-
 class ProductoRepository:
 
     def __init__(self, session):
@@ -16,23 +15,52 @@ class ProductoRepository:
     # -------------------
 
     def get_all(self):
-        stmt = select(Producto).where(
-            Producto.deleted_at == None
-        ).options(
-            selectinload(Producto.categorias),
-            selectinload(Producto.ingredientes)
+        stmt = (
+            select(Producto)
+            .where(Producto.deleted_at.is_(None))
+            .options(
+                selectinload(Producto.categorias),
+                selectinload(Producto.ingredientes),
+            )
         )
-        return self.session.exec(stmt).all()
+
+        productos = self.session.exec(stmt).all()
+
+        for p in productos:
+            p.categorias = [
+                c for c in p.categorias
+                if getattr(c, "deleted_at", None) is None
+            ]
+
+            p.ingredientes = [
+                i for i in p.ingredientes
+                if getattr(i, "deleted_at", None) is None
+            ]
+
+        return productos
 
     def get_by_id(self, producto_id: int):
         stmt = select(Producto).where(
             Producto.id == producto_id,
-            Producto.deleted_at == None
+            Producto.deleted_at.is_(None)
         ).options(
             selectinload(Producto.categorias),
-            selectinload(Producto.ingredientes)
+            selectinload(Producto.ingredientes),
         )
-        return self.session.exec(stmt).first()
+
+        producto = self.session.exec(stmt).first()
+
+        if producto:
+            producto.categorias = [
+                c for c in producto.categorias
+                if c.deleted_at is None
+            ]
+            producto.ingredientes = [
+                i for i in producto.ingredientes
+                if i.deleted_at is None
+            ]
+
+        return producto
 
     def get_filtered(self, min_precio, max_precio, limit, offset):
         stmt = select(Producto).where(
@@ -114,3 +142,15 @@ class ProductoRepository:
                 ingrediente = self.session.get(Ingrediente, ing_id)
                 if ingrediente:
                     producto.ingredientes.append(ingrediente)
+                    
+    def _filter_deleted(self, productos):
+        for p in productos:
+            p.categorias = [
+                c for c in p.categorias
+                if c.deleted_at is None
+            ]
+            p.ingredientes = [
+                i for i in p.ingredientes
+                if i.deleted_at is None
+            ]
+        return productos
