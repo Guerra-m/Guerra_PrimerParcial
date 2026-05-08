@@ -1,6 +1,6 @@
 from app.modules.categoria.schema import CategoriaRead
 
-
+from datetime import datetime
 class CategoriaService:
 
     def __init__(self, repo, uow):
@@ -34,4 +34,5 @@ class CategoriaService:
 
     def delete(self, categoria):
         with self.uow as uow:
-            uow.session.delete(categoria)
+            categoria.deleted_at = datetime.utcnow()
+            uow.session.add(categoria)

@@ -4,7 +4,7 @@ from sqlalchemy.orm import selectinload
 from app.modules.producto.model import Producto
 from app.modules.categoria.model import Categoria
 from app.modules.ingrediente.model import Ingrediente
-
+from datetime import datetime
 
 class ProductoRepository:
 
@@ -16,7 +16,9 @@ class ProductoRepository:
     # -------------------
 
     def get_all(self):
-        stmt = select(Producto).options(
+        stmt = select(Producto).where(
+            Producto.deleted_at == None
+        ).options(
             selectinload(Producto.categorias),
             selectinload(Producto.ingredientes)
         )
@@ -24,7 +26,8 @@ class ProductoRepository:
 
     def get_by_id(self, producto_id: int):
         stmt = select(Producto).where(
-            Producto.id == producto_id
+            Producto.id == producto_id,
+            Producto.deleted_at == None
         ).options(
             selectinload(Producto.categorias),
             selectinload(Producto.ingredientes)
@@ -34,7 +37,8 @@ class ProductoRepository:
     def get_filtered(self, min_precio, max_precio, limit, offset):
         stmt = select(Producto).where(
             Producto.precio_base >= min_precio,
-            Producto.precio_base <= max_precio
+            Producto.precio_base <= max_precio,
+            Producto.deleted_at == None
         ).options(
             selectinload(Producto.categorias),
             selectinload(Producto.ingredientes)
@@ -85,7 +89,8 @@ class ProductoRepository:
     # -------------------
 
     def delete(self, producto):
-        self.session.delete(producto)
+        producto.deleted_at = datetime.utcnow()
+        self.session.add(producto)
         self.session.commit()
 
     # -------------------
