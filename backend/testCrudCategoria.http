@@ -16,11 +16,11 @@ GET http://localhost:8000/categorias/
 GET http://localhost:8000/categorias/1
 
 ### Editar categoria
-PUT http://localhost:8000/categorias/4
+PUT http://localhost:8000/categorias/5
 Content-Type: application/json
 
 {
-  "nombre": "fritadds",
+  "nombre": "ricosPanchos",
   "descripcion": "casi todas las panchos",
   "imagen_url": null,
   "parent_id": null
