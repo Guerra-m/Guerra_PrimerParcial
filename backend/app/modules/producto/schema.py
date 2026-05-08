@@ -5,6 +5,7 @@ from sqlmodel import Field, SQLModel
 from app.modules.categoria.schema import CategoriaReadSimple
 from app.modules.ingrediente.schema import IngredienteReadSimple
 
+
 class ProductoBase(SQLModel):
     nombre: str
     descripcion: Optional[str] = None
@@ -15,7 +16,10 @@ class ProductoBase(SQLModel):
 
 
 class ProductoCreate(ProductoBase):
-    pass
+    categorias_ids: list[int] = Field(default_factory=list)
+
+    ingredientes_ids: list[int] = Field(default_factory=list)
+
 
 class ProductoUpdate(SQLModel):
     nombre: Optional[str] = None
@@ -25,13 +29,16 @@ class ProductoUpdate(SQLModel):
     stock_cantidad: Optional[int] = None
     disponible: Optional[bool] = None
 
+    categorias_ids: Optional[list[int]] = None
+
+    ingredientes_ids: Optional[list[int]] = None
 
 class ProductoRead(ProductoBase):
     id: int
 
     categorias: List[CategoriaReadSimple] = Field(default_factory=list)
     ingredientes: List[IngredienteReadSimple] = Field(default_factory=list)
-    
+
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     deleted_at: Optional[datetime] = None

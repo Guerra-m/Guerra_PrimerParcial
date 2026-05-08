@@ -24,3 +24,4 @@ class Ingrediente(SQLModel, table=True):
     productos: List["Producto"] = Relationship(
         link_model=ProductoIngrediente
     )
+    deleted_at: Optional[datetime] = None

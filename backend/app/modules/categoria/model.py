@@ -1,7 +1,7 @@
-from typing import List, Optional, TYPE_CHECKING
 from datetime import datetime
-
+from typing import List, Optional, TYPE_CHECKING
 from sqlmodel import SQLModel, Field, Relationship
+
 from app.modules.producto_categoria.model import ProductoCategoria
 
 if TYPE_CHECKING:
@@ -20,6 +20,8 @@ class Categoria(SQLModel, table=True):
 
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+    deleted_at: Optional[datetime] = None
 
     productos: List["Producto"] = Relationship(
         back_populates="categorias",
