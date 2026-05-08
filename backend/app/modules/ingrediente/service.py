@@ -8,9 +8,7 @@ class IngredienteService:
         self.repo = repo
         self.uow = uow
 
-    # -----------------
-    # READ
-    # -----------------
+
 
     def get_all(self):
         return self.repo.get_all()
@@ -23,9 +21,6 @@ class IngredienteService:
 
         return ingrediente
 
-    # -----------------
-    # CREATE
-    # -----------------
 
     def create(self, data):
         ingrediente = Ingrediente(**data.model_dump())
@@ -38,9 +33,6 @@ class IngredienteService:
 
         return ingrediente
 
-    # -----------------
-    # UPDATE
-    # -----------------
 
     def update(self, ingrediente_id: int, data):
         with self.uow as uow:
@@ -60,9 +52,7 @@ class IngredienteService:
 
         return IngredienteRead.model_validate(ingrediente)
 
-    # -----------------
-    # DELETE
-    # -----------------
+
 
     def delete(self, ingrediente_id: int):
         with self.uow as uow:
@@ -71,7 +61,6 @@ class IngredienteService:
             if not ingrediente:
                 raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
 
-            # 🔥 SOFT DELETE
             ingrediente.deleted_at = datetime.utcnow()
 
             uow.session.add(ingrediente)

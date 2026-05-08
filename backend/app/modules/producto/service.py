@@ -8,10 +8,6 @@ class ProductoService:
         self.repository = repository
         self.uow = uow
 
-    # -------------------
-    # READ
-    # -------------------
-
     def get_all(self):
         return self.repository.get_all()
 
@@ -26,9 +22,6 @@ class ProductoService:
     def get_filtered(self, min_precio, max_precio, limit, offset):
         return self.repository.get_filtered(min_precio, max_precio, limit, offset)
 
-    # -------------------
-    # CREATE
-    # -------------------
 
     def create(self, producto: Producto, categorias_ids, ingredientes_ids):
         with self.uow:
@@ -38,17 +31,12 @@ class ProductoService:
                 ingredientes_ids
             )
 
-    # -------------------
-    # UPDATE
-    # -------------------
+
 
     def update(self, producto: Producto, data: dict):
         with self.uow:
             return self.repository.update_with_relations(producto, data)
 
-    # -------------------
-    # DELETE
-    # -------------------
 
     def delete(self, producto: Producto):
         with self.uow:
