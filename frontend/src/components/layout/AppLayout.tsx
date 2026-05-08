@@ -7,7 +7,7 @@ export const AppLayout = () => {
     <div className="min-h-screen bg-gray-100">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl p-12">
+      <main className="min-h-230 mx-auto max-w-6xl p-12">
         <Outlet />
       </main>
       <Footer/>
