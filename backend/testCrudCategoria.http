@@ -9,14 +9,14 @@ Content-Type: application/json
   "parent_id": null
 }
 
-###Traer categorias
+### Obtener categorias
 GET http://localhost:8000/categorias/
 
-### Traer categorias por id
+### Obtener por id
 GET http://localhost:8000/categorias/1
 
 ### Editar categoria
-PUT http://localhost:8000/categorias/3
+PUT http://localhost:8000/categorias/1
 Content-Type: application/json
 
 {
@@ -25,5 +25,6 @@ Content-Type: application/json
   "imagen_url": null,
   "parent_id": null
 }
+
 ### Eliminar categoria
 DELETE http://localhost:8000/categorias/1

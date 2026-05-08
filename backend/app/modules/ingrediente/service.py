@@ -4,50 +4,51 @@ from fastapi import HTTPException
 from app.modules.ingrediente.model import Ingrediente
 
 
-def create(session: Session, data):
-    ingrediente = Ingrediente(**data.model_dump())
-    session.add(ingrediente)
-    session.commit()
-    session.refresh(ingrediente)
-    return ingrediente
+class IngredienteService:
 
+    def __init__(self, session: Session):
+        self.session = session
 
-def get_all(session: Session):
-    return session.exec(select(Ingrediente)).all()
+    def create(self, data):
+        ingrediente = Ingrediente(**data.model_dump())
+        self.session.add(ingrediente)
+        self.session.commit()
+        self.session.refresh(ingrediente)
+        return ingrediente
 
+    def get_all(self):
+        return self.session.exec(select(Ingrediente)).all()
 
-def get_by_id(session: Session, ingrediente_id: int):
-    ingrediente = session.get(Ingrediente, ingrediente_id)
+    def get_by_id(self, ingrediente_id: int):
+        ingrediente = self.session.get(Ingrediente, ingrediente_id)
 
-    if not ingrediente:
-        raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
+        if not ingrediente:
+            raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
 
-    return ingrediente
+        return ingrediente
 
+    def update(self, ingrediente_id: int, data):
+        ingrediente = self.session.get(Ingrediente, ingrediente_id)
 
-def update(session: Session, ingrediente_id: int, data):
-    ingrediente = session.get(Ingrediente, ingrediente_id)
+        if not ingrediente:
+            raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
 
-    if not ingrediente:
-        raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
+        for key, value in data.items():
+            setattr(ingrediente, key, value)
 
-    for key, value in data.items():
-        setattr(ingrediente, key, value)
+        self.session.add(ingrediente)
+        self.session.commit()
+        self.session.refresh(ingrediente)
 
-    session.add(ingrediente)
-    session.commit()
-    session.refresh(ingrediente)
+        return ingrediente
 
-    return ingrediente
+    def delete(self, ingrediente_id: int):
+        ingrediente = self.session.get(Ingrediente, ingrediente_id)
 
+        if not ingrediente:
+            raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
 
-def delete(session: Session, ingrediente_id: int):
-    ingrediente = session.get(Ingrediente, ingrediente_id)
+        self.session.delete(ingrediente)
+        self.session.commit()
 
-    if not ingrediente:
-        raise HTTPException(status_code=404, detail="Ingrediente no encontrado")
-
-    session.delete(ingrediente)
-    session.commit()
-
-    return {"message": "Ingrediente eliminado"}
+        return {"message": "Ingrediente eliminado"}
