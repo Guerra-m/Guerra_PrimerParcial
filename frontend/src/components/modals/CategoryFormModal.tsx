@@ -33,7 +33,7 @@ export const CategoryFormModal = ({
     <Modal
       open={open}
       onClose={onClose}
-      title={editing ? "Editar categoría" : "Nueva categoría"}
+      title={editing ? "Editar categorÃ­a" : "Nueva categorÃ­a"}
     >
       <form className="grid gap-3" onSubmit={(event) => void onSubmit(event)}>
         <input
@@ -47,7 +47,7 @@ export const CategoryFormModal = ({
           value={form.descripcion}
           onChange={(event) => onChange({ ...form, descripcion: event.target.value })}
           className="rounded-md border p-2"
-          placeholder="Descripción"
+          placeholder="DescripciÃ³n"
         />
 
         <input
@@ -75,7 +75,7 @@ export const CategoryFormModal = ({
           className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
           disabled={isSubmitting}
         >
-          {editing ? "Guardar cambios" : "Crear categoría"}
+          {editing ? "Guardar cambios" : "Crear categorÃ­a"}
         </button>
       </form>
     </Modal>

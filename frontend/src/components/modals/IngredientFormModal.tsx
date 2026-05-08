@@ -46,7 +46,7 @@ export const IngredientFormModal = ({
           value={form.descripcion}
           onChange={(event) => onChange({ ...form, descripcion: event.target.value })}
           className="rounded-md border p-2"
-          placeholder="Descripción"
+          placeholder="Descripciï¿½n"
         />
 
         <label className="flex items-center gap-2 text-sm">
@@ -57,7 +57,7 @@ export const IngredientFormModal = ({
               onChange({ ...form, es_alergeno: event.target.checked })
             }
           />
-          Es alérgeno
+          Es alÃ©rgeno
         </label>
 
         {formError && <p className="text-sm text-red-700">{formError}</p>}

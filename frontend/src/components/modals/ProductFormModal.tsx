@@ -45,7 +45,7 @@ export const ProductFormModal = ({
     <Modal open={open} onClose={onClose} title={editing ? "Editar producto" : "Nuevo producto"}>
       <form className="grid gap-3" onSubmit={(event) => void onSubmit(event)}>
         <input value={form.nombre} onChange={(event) => onChange({ ...form, nombre: event.target.value })} className="rounded-md border p-2" placeholder="Nombre" />
-        <textarea value={form.descripcion} onChange={(event) => onChange({ ...form, descripcion: event.target.value })} className="rounded-md border p-2" placeholder="Descripción" />
+        <textarea value={form.descripcion} onChange={(event) => onChange({ ...form, descripcion: event.target.value })} className="rounded-md border p-2" placeholder="DescripciÃ³n" />
         <input value={form.precio_base} onChange={(event) => onChange({ ...form, precio_base: event.target.value })} className="rounded-md border p-2" placeholder="Precio base" type="number" min={0} step="0.01" />
         <input value={form.stock_cantidad} onChange={(event) => onChange({ ...form, stock_cantidad: event.target.value })} className="rounded-md border p-2" placeholder="Stock" type="number" min={0} />
         <input value={form.imagenes_url} onChange={(event) => onChange({ ...form, imagenes_url: event.target.value })} className="rounded-md border p-2" placeholder="URLs de imagen separadas por coma" />
@@ -56,7 +56,7 @@ export const ProductFormModal = ({
         </label>
 
         <fieldset className="space-y-2 rounded-md border p-3">
-          <legend className="px-1 text-sm font-semibold">Categorías</legend>
+          <legend className="px-1 text-sm font-semibold">CategorÃ­as</legend>
           <div className="grid max-h-28 gap-1 overflow-y-auto">
             {categories.map((category) => (
               <label key={category.id} className="flex items-center gap-2 text-sm">
