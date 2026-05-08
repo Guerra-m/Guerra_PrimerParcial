@@ -9,15 +9,13 @@ import {
   addIngredientToProduct,
   removeIngredientFromProduct,
 } from "../../api/productoIngrediente.api";
-import { Modal } from "../../components/ui/Modal";
+import { ProductFormModal } from "../../components/modals/ProductFormModal";
 import { useCategories } from "../../hooks/useCategories";
 import { useIngredients } from "../../hooks/useIngredients";
-import {
-  useCreateProduct,
-  useDeleteProduct,
-  useProducts,
-  useUpdateProduct,
-} from "../../hooks/useProducts";
+import { useCreateProduct } from "../../hooks/useCreateProduct";
+import { useDeleteProduct } from "../../hooks/useDeleteProduct";
+import { useProducts } from "../../hooks/useProducts";
+import { useUpdateProduct } from "../../hooks/useUpdateProduct";
 import { getApiErrorMessage } from "../../lib/apiError";
 import type { ProductoRead } from "../../types/ProductoRead";
 
@@ -314,126 +312,20 @@ export const ProductsPage = () => {
         </div>
       )}
 
-      <Modal
+      <ProductFormModal
         open={open}
+        editing={editing}
+        form={form}
+        categories={categories}
+        ingredients={ingredients}
+        formError={formError}
+        isSubmitting={createProduct.isPending || updateProduct.isPending}
+        toggleId={toggleId}
         onClose={() => setOpen(false)}
-        title={editing ? "Editar producto" : "Nuevo producto"}
-      >
-        <form className="grid gap-3" onSubmit={(event) => void onSubmit(event)}>
-          <input
-            value={form.nombre}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, nombre: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Nombre"
-          />
+        onChange={setForm}
+        onSubmit={onSubmit}
+      />
 
-          <textarea
-            value={form.descripcion}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, descripcion: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Descripción"
-          />
-
-          <input
-            value={form.precio_base}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, precio_base: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Precio base"
-            type="number"
-            min={0}
-            step="0.01"
-          />
-
-          <input
-            value={form.stock_cantidad}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, stock_cantidad: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Stock"
-            type="number"
-            min={0}
-          />
-
-          <input
-            value={form.imagenes_url}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, imagenes_url: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="URLs de imagen separadas por coma"
-          />
-
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={form.disponible}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, disponible: event.target.checked }))
-              }
-            />
-            Disponible
-          </label>
-
-          <fieldset className="space-y-2 rounded-md border p-3">
-            <legend className="px-1 text-sm font-semibold">Categorías</legend>
-            <div className="grid max-h-28 gap-1 overflow-y-auto">
-              {categories.map((category) => (
-                <label key={category.id} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={form.categoriaIds.includes(category.id)}
-                    onChange={() =>
-                      setForm((prev) => ({
-                        ...prev,
-                        categoriaIds: toggleId(prev.categoriaIds, category.id),
-                      }))
-                    }
-                  />
-                  {category.nombre}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="space-y-2 rounded-md border p-3">
-            <legend className="px-1 text-sm font-semibold">Ingredientes</legend>
-            <div className="grid max-h-28 gap-1 overflow-y-auto">
-              {ingredients.map((ingredient) => (
-                <label key={ingredient.id} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={form.ingredienteIds.includes(ingredient.id)}
-                    onChange={() =>
-                      setForm((prev) => ({
-                        ...prev,
-                        ingredienteIds: toggleId(prev.ingredienteIds, ingredient.id),
-                      }))
-                    }
-                  />
-                  {ingredient.nombre}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          {formError && <p className="text-sm text-red-700">{formError}</p>}
-
-          <button
-            type="submit"
-            className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-            disabled={createProduct.isPending || updateProduct.isPending}
-          >
-            {editing ? "Guardar cambios" : "Crear producto"}
-          </button>
-        </form>
-      </Modal>
     </section>
   );
 };

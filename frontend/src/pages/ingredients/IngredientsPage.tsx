@@ -1,11 +1,9 @@
 ﻿import { useState } from "react";
-import { Modal } from "../../components/ui/Modal";
-import {
-  useCreateIngredient,
-  useDeleteIngredient,
-  useIngredients,
-  useUpdateIngredient,
-} from "../../hooks/useIngredients";
+import { IngredientFormModal } from "../../components/modals/IngredientFormModal";
+import { useIngredients } from "../../hooks/useIngredients";
+import { useCreateIngredient } from "../../hooks/useCreateIngredient";
+import { useDeleteIngredient } from "../../hooks/useDeleteIngredient";
+import { useUpdateIngredient } from "../../hooks/useUpdateIngredient";
 import { getApiErrorMessage } from "../../lib/apiError";
 import type { IngredienteRead } from "../../types/IngredienteRead";
 
@@ -154,52 +152,17 @@ export const IngredientsPage = () => {
         </div>
       )}
 
-      <Modal
+      <IngredientFormModal
         open={open}
+        editing={editing}
+        form={form}
+        formError={formError}
+        isSubmitting={createIngredient.isPending || updateIngredient.isPending}
         onClose={() => setOpen(false)}
-        title={editing ? "Editar ingrediente" : "Nuevo ingrediente"}
-      >
-        <form className="grid gap-3" onSubmit={(event) => void onSubmit(event)}>
-          <input
-            value={form.nombre}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, nombre: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Nombre"
-          />
+        onChange={setForm}
+        onSubmit={onSubmit}
+      />
 
-          <textarea
-            value={form.descripcion}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, descripcion: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Descripción"
-          />
-
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={form.es_alergeno}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, es_alergeno: event.target.checked }))
-              }
-            />
-            Es alérgeno
-          </label>
-
-          {formError && <p className="text-sm text-red-700">{formError}</p>}
-
-          <button
-            type="submit"
-            className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-            disabled={createIngredient.isPending || updateIngredient.isPending}
-          >
-            {editing ? "Guardar cambios" : "Crear ingrediente"}
-          </button>
-        </form>
-      </Modal>
     </section>
   );
 };

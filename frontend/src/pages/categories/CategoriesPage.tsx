@@ -1,11 +1,9 @@
-﻿import { useState } from "react";
-import { Modal } from "../../components/ui/Modal";
-import {
-  useCategories,
-  useCreateCategory,
-  useDeleteCategory,
-  useUpdateCategory,
-} from "../../hooks/useCategories";
+import { useState } from "react";
+import { CategoryFormModal } from "../../components/modals/CategoryFormModal";
+import { useCategories } from "../../hooks/useCategories";
+import { useCreateCategory } from "../../hooks/useCreateCategory";
+import { useDeleteCategory } from "../../hooks/useDeleteCategory";
+import { useUpdateCategory } from "../../hooks/useUpdateCategory";
 import { getApiErrorMessage } from "../../lib/apiError";
 import type { CategoriaRead } from "../../types/CategoriaRead";
 
@@ -165,63 +163,18 @@ export const CategoriesPage = () => {
         </div>
       )}
 
-      <Modal
+      <CategoryFormModal
         open={open}
+        editing={editing}
+        form={form}
+        formError={formError}
+        isSubmitting={createCategory.isPending || updateCategory.isPending}
         onClose={() => setOpen(false)}
-        title={editing ? "Editar categoría" : "Nueva categoría"}
-      >
-        <form className="grid gap-3" onSubmit={(event) => void onSubmit(event)}>
-          <input
-            value={form.nombre}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, nombre: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Nombre"
-          />
+        onChange={setForm}
+        onSubmit={onSubmit}
+      />
 
-          <textarea
-            value={form.descripcion}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, descripcion: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="Descripción"
-          />
-
-          <input
-            value={form.imagen_url}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, imagen_url: event.target.value }))
-            }
-            className="rounded-md border p-2"
-            placeholder="URL imagen"
-          />
-
-          {!editing && (
-            <input
-              value={form.parent_id}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, parent_id: event.target.value }))
-              }
-              className="rounded-md border p-2"
-              placeholder="Parent ID (opcional)"
-              type="number"
-              min={1}
-            />
-          )}
-
-          {formError && <p className="text-sm text-red-700">{formError}</p>}
-
-          <button
-            type="submit"
-            className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-            disabled={createCategory.isPending || updateCategory.isPending}
-          >
-            {editing ? "Guardar cambios" : "Crear categoría"}
-          </button>
-        </form>
-      </Modal>
     </section>
   );
 };
+

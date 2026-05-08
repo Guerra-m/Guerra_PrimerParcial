@@ -1,5 +1,5 @@
 ﻿import { Link, useParams } from "react-router-dom";
-import { useProductById } from "../../hooks/useProducts";
+import { useProductById } from "../../hooks/useProductById";
 import { getApiErrorMessage } from "../../lib/apiError";
 
 export const ProductDetailPage = () => {
