@@ -1,4 +1,4 @@
-from sqlmodel import Session, select
+from sqlmodel import select
 from sqlalchemy.orm import selectinload
 
 from app.modules.producto.model import Producto
@@ -8,132 +8,104 @@ from app.modules.ingrediente.model import Ingrediente
 
 class ProductoRepository:
 
-    def __init__(self, session: Session):
+    def __init__(self, session):
         self.session = session
 
-    # -------------------------
-    # QUERIES
-    # -------------------------
+    # -------------------
+    # READ
+    # -------------------
 
     def get_all(self):
-        statement = (
-            select(Producto)
-            .options(
-                selectinload(Producto.categorias),
-                selectinload(Producto.ingredientes)
-            )
+        stmt = select(Producto).options(
+            selectinload(Producto.categorias),
+            selectinload(Producto.ingredientes)
         )
-        return self.session.exec(statement).all()
+        return self.session.exec(stmt).all()
 
     def get_by_id(self, producto_id: int):
-        statement = (
-            select(Producto)
-            .where(Producto.id == producto_id)
-            .options(
-                selectinload(Producto.categorias),
-                selectinload(Producto.ingredientes)
-            )
+        stmt = select(Producto).where(
+            Producto.id == producto_id
+        ).options(
+            selectinload(Producto.categorias),
+            selectinload(Producto.ingredientes)
         )
-        return self.session.exec(statement).first()
+        return self.session.exec(stmt).first()
 
     def get_filtered(self, min_precio, max_precio, limit, offset):
-        statement = (
-            select(Producto)
-            .options(
-                selectinload(Producto.categorias),
-                selectinload(Producto.ingredientes)
-            )
-            .where(
-                Producto.precio_base >= min_precio,
-                Producto.precio_base <= max_precio
-            )
-            .offset(offset)
-            .limit(limit)
-        )
-        return self.session.exec(statement).all()
+        stmt = select(Producto).where(
+            Producto.precio_base >= min_precio,
+            Producto.precio_base <= max_precio
+        ).options(
+            selectinload(Producto.categorias),
+            selectinload(Producto.ingredientes)
+        ).offset(offset).limit(limit)
 
-    # -------------------------
-    # HELPERS
-    # -------------------------
+        return self.session.exec(stmt).all()
 
-    def _get_categorias(self, categorias_ids: list[int]):
-        if not categorias_ids:
-            return []
-
-        categorias = [
-            self.session.get(Categoria, cid)
-            for cid in categorias_ids
-        ]
-        return [c for c in categorias if c]
-
-    def _get_ingredientes(self, ingredientes_ids: list[int]):
-        if not ingredientes_ids:
-            return []
-
-        ingredientes = [
-            self.session.get(Ingrediente, iid)
-            for iid in ingredientes_ids
-        ]
-        return [i for i in ingredientes if i]
-
-    # -------------------------
-    # COMMANDS BASE
-    # -------------------------
-
-    def add(self, producto: Producto):
-        self.session.add(producto)
-
-    def delete(self, producto: Producto):
-        self.session.delete(producto)
-
-    # -------------------------
+    # -------------------
     # CREATE
-    # -------------------------
+    # -------------------
 
-    def create_with_relations(
-        self,
-        producto: Producto,
-        categorias_ids: list[int],
-        ingredientes_ids: list[int]
-    ):
-        producto.categorias = self._get_categorias(categorias_ids)
-        producto.ingredientes = self._get_ingredientes(ingredientes_ids)
-
+    def create_with_relations(self, producto, categorias_ids, ingredientes_ids):
         self.session.add(producto)
-
-        # 🔥 FIX CRÍTICO: asegura ID antes de responder
         self.session.flush()
-        self.session.refresh(producto)
 
-        return producto
+        self._set_relations(producto, categorias_ids, ingredientes_ids)
 
-    # -------------------------
-    # UPDATE
-    # -------------------------
+        self.session.commit()
 
-    def update_with_relations(
-        self,
-        producto: Producto,
-        data: dict
-    ):
+        return self.get_by_id(producto.id)
+
+    # -------------------
+    # UPDATE (FIX IMPORTANTE)
+    # -------------------
+
+    def update_with_relations(self, producto, data: dict):
+
+        # 🔥 separar relaciones ANTES de tocar el ORM
         categorias_ids = data.pop("categorias_ids", None)
         ingredientes_ids = data.pop("ingredientes_ids", None)
 
-        # campos simples
-        for key, value in data.items():
-            setattr(producto, key, value)
-
-        # relaciones
-        if categorias_ids is not None:
-            producto.categorias = self._get_categorias(categorias_ids)
-
-        if ingredientes_ids is not None:
-            producto.ingredientes = self._get_ingredientes(ingredientes_ids)
+        # actualizar campos normales
+        for k, v in data.items():
+            setattr(producto, k, v)
 
         self.session.add(producto)
-
-        # 🔥 FIX CRÍTICO
         self.session.flush()
-        self.session.refresh(producto)
 
-        return producto
+        # actualizar relaciones
+        self._set_relations(producto, categorias_ids, ingredientes_ids)
+
+        self.session.commit()
+
+        return self.get_by_id(producto.id)
+
+    # -------------------
+    # DELETE
+    # -------------------
+
+    def delete(self, producto):
+        self.session.delete(producto)
+        self.session.commit()
+
+    # -------------------
+    # RELACIONES M2M
+    # -------------------
+
+    def _set_relations(self, producto, categorias_ids, ingredientes_ids):
+
+        if categorias_ids is not None:
+            producto.categorias = []
+
+            for cat_id in categorias_ids:
+                categoria = self.session.get(Categoria, cat_id)
+                if categoria:
+                    producto.categorias.append(categoria)
+
+        if ingredientes_ids is not None:
+            producto.ingredientes = []
+
+            for ing_id in ingredientes_ids:
+                ingrediente = self.session.get(Ingrediente, ing_id)
+                if ingrediente:
+                    producto.ingredientes.append(ingrediente)

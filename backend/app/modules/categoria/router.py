@@ -11,9 +11,9 @@ from app.modules.categoria.repository import CategoriaRepository
 router = APIRouter(prefix="/categorias", tags=["Categorias"])
 
 
-def get_service(session: Session = Depends(get_session)):
-    repo = CategoriaRepository(session)
-    uow = UnitOfWork(session)
+def get_service():
+    uow = UnitOfWork()
+    repo = CategoriaRepository(uow.session)
     return CategoriaService(repo, uow)
 
 

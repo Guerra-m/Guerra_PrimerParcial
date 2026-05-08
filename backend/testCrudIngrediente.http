@@ -3,7 +3,7 @@ POST http://localhost:8000/ingredientes/
 Content-Type: application/json
 
 {
-  "nombre": "Lechuga",
+  "nombre": "peregeil",
   "descripcion": "Fresco",
   "es_alergeno": false
 }

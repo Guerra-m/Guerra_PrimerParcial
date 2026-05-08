@@ -15,10 +15,9 @@ router = APIRouter(prefix="/productos", tags=["Productos"])
 
 
 def get_service():
-    with UnitOfWork() as uow:
-        repo = ProductoRepository(uow.session)
-        service = ProductoService(repo)
-        yield service
+    uow = UnitOfWork()
+    repo = ProductoRepository(uow.session)
+    return ProductoService(repo, uow)
 
 
 @router.get("/", response_model=list[ProductoRead])
