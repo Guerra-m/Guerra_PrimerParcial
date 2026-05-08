@@ -2,15 +2,19 @@ from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlmodel import Session
 
 from app.core.database import get_session
+from app.core.uow import UnitOfWork
 from app.modules.categoria.service import CategoriaService
 from app.modules.categoria.model import Categoria
 from app.modules.categoria.schema import CategoriaCreate, CategoriaUpdate, CategoriaRead
+from app.modules.categoria.repository import CategoriaRepository
 
 router = APIRouter(prefix="/categorias", tags=["Categorias"])
 
 
 def get_service(session: Session = Depends(get_session)):
-    return CategoriaService(session)
+    repo = CategoriaRepository(session)
+    uow = UnitOfWork(session)
+    return CategoriaService(repo, uow)
 
 
 @router.get("/", response_model=list[CategoriaRead], status_code=status.HTTP_200_OK)

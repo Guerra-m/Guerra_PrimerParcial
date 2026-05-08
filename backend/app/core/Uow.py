@@ -1,11 +1,9 @@
 from sqlmodel import Session
-from app.core.database import engine
-
 
 class UnitOfWork:
 
-    def __init__(self):
-        self.session = Session(engine)
+    def __init__(self, session: Session):
+        self.session = session
 
     def __enter__(self):
         return self

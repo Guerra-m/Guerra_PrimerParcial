@@ -3,8 +3,8 @@ POST http://localhost:8000/categorias/
 Content-Type: application/json
 
 {
-  "nombre": "Pizzas",
-  "descripcion": "Todas las pizzas",
+  "nombre": "Pizzas6fdfdfd2",
+  "descripcion": "Todas las pizzss",
   "imagen_url": null,
   "parent_id": null
 }
@@ -16,12 +16,12 @@ GET http://localhost:8000/categorias/
 GET http://localhost:8000/categorias/1
 
 ### Editar categoria
-PUT http://localhost:8000/categorias/1
+PUT http://localhost:8000/categorias/5
 Content-Type: application/json
 
 {
-  "nombre": "Pizzas",
-  "descripcion": "casi todas las pizzas",
+  "nombre": "fritadds",
+  "descripcion": "casi todas las panchos",
   "imagen_url": null,
   "parent_id": null
 }

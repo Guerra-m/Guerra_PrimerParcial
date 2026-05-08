@@ -1,33 +1,37 @@
-from sqlmodel import Session, select
-from app.modules.categoria.model import Categoria
+from app.modules.categoria.schema import CategoriaRead
 
 
 class CategoriaService:
 
-    def __init__(self, session: Session):
-        self.session = session
+    def __init__(self, repo, uow):
+        self.repo = repo
+        self.uow = uow
 
     def get_all(self):
-        return self.session.exec(select(Categoria)).all()
+        return self.repo.get_all()
 
-    def get_by_id(self, categoria_id: int):
-        return self.session.get(Categoria, categoria_id)
+    def get_by_id(self, id):
+        return self.repo.get_by_id(id)
 
-    def create(self, categoria: Categoria):
-        self.session.add(categoria)
-        self.session.commit()
-        self.session.refresh(categoria)
-        return categoria
+    def create(self, categoria):
+        with self.uow as uow:
+            uow.session.add(categoria)
+            uow.session.flush()
+            uow.session.refresh(categoria)
 
-    def update(self, db_categoria: Categoria, data: dict):
-        for key, value in data.items():
-            setattr(db_categoria, key, value)
+            return CategoriaRead.model_validate(categoria)
 
-        self.session.add(db_categoria)
-        self.session.commit()
-        self.session.refresh(db_categoria)
-        return db_categoria
+    def update(self, categoria, data):
+        with self.uow as uow:
+            for k, v in data.items():
+                setattr(categoria, k, v)
 
-    def delete(self, db_categoria: Categoria):
-        self.session.delete(db_categoria)
-        self.session.commit()
+            uow.session.add(categoria)
+            uow.session.flush()
+            uow.session.refresh(categoria)
+
+            return CategoriaRead.model_validate(categoria)
+
+    def delete(self, categoria):
+        with self.uow as uow:
+            uow.session.delete(categoria)
