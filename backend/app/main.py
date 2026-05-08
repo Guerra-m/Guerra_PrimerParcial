@@ -53,4 +53,3 @@ app.include_router(producto_ingrediente_router)
 def healthcheck():
     return {"message": "Backend del parcial operativo"}
 
-print("APP INICIADA CON CORS")
